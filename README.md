@@ -1,130 +1,106 @@
-<div align="center">
+# 🔢 MNIST El Yazısı Rakam Tanıma (YSA Quiz)
 
-# 🧠✨ MNIST El Yazısı Rakam Tanıma (YSA) ✨🔢
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?logo=tensorflow&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-**Yapay Sinir Ağları ile 0–9 Rakam Sınıflandırma • Bartın Üniversitesi Quiz Çalışması**
+## 👤 Öğrenci Bilgileri
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow%20%2F%20Keras-Deep%20Learning-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-Array%20Engine-013243?style=for-the-badge&logo=numpy&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=for-the-badge)
-![Status](https://img.shields.io/badge/Repo-Public%20%7C%20Quiz%20Submission-10B981?style=for-the-badge)
-
-</div>
-
----
-
-## 👩‍💻 Öğrenci & Proje Künyesi
-
-| Alan | Bilgi |
+| Bilgi | Değer |
 | :--- | :--- |
-| **Ad Soyad** | İrem Nisa Öztürk |
-| **Öğrenci Numarası** | `25019921053` |
-| **Bölüm / Program** | Elektrik ve Otomasyon Bölümü — Yapay Zekâ Operatörlüğü |
-| **Kurum** | Bartın Üniversitesi |
-| **Repository** | `YSA-Quiz-25019921053` |
+| **Ad Soyad** | `[Adın Soyadın]` |
+| **Öğrenci Numarası** | `[Öğrenci Numaran]` |
 
 ---
 
-## 🎯 Projenin Amacı
+## 🎯 Projenin Adı ve Amacı
 
-Bu projede, el yazısıyla yazılmış rakamların bulunduğu **MNIST** veri seti kullanılarak **0–9** arasındaki sınıfları tanıyabilen bir **Yapay Sinir Ağı (YSA)** modeli geliştirilmiştir. Çalışma; veri hazırlığı, normalizasyon, çok katmanlı mimari kurgusu, eğitim, görselleştirme ve sonuç yorumlama adımlarının tamamını kapsar.
-
----
-
-## 🗺️ Çalışma Akışı
-
-```mermaid
-flowchart LR
-    A["📥 MNIST Yükle\n(60k Train / 10k Test)"] --> B["🎨 Normalizasyon\n(0-255 → 0-1)"]
-    B --> C["🧩 Flatten\n(28×28 → 784)"]
-    C --> D["⚡ Dense + ReLU\n(Gizli Katmanlar)"]
-    D --> E["🎯 Dense + Softmax\n(10 Sınıf Olasılığı)"]
-    E --> F["📊 Test & Grafikler\n(Accuracy / Loss)"]
-
-## 📦 Veri Seti Özeti
-
-* **Eğitim Seti:** `60.000` adet `28×28` gri tonlamalı görüntü
-* **Test Seti:** `10.000` adet `28×28` gri tonlamalı görüntü
-* **Etiket Aralığı:** `0, 1, 2, 3, 4, 5, 6, 7, 8, 9`
-* **Ön İşleme:** Piksel değerleri `[0, 255]` aralığından `[0.0, 1.0]` aralığına ölçeklenmiştir.
+**Proje Adı:** MNIST Veri Seti ile El Yazısı Rakam Tanıma  
+**Amaç:** Yapay Sinir Ağı (YSA) modeli geliştirerek 0–9 arasındaki el yazısıyla yazılmış rakam görüntülerini doğru şekilde sınıflandırmak, modelin eğitim/test performansını görselleştirmek ve sonuçları yorumlamaktır.
 
 ---
 
-## 🛠️ Kullanılan Teknolojiler & Kütüphaneler
+## 📊 Kullanılan Veri Seti
 
-| Katman | Araç / Kütüphane | Görevi |
-| --- | --- | --- |
-| **Ortam** | Google Colab | Kod yürütme ve çıktı alma |
-| **Modelleme** | TensorFlow / Keras | Katmanlı YSA kurgusu ve eğitim |
-| **Sayısal İşlem** | NumPy | Matris işlemleri ve `argmax` tahmini |
-| **Görselleştirme** | Matplotlib | Örnek kareler, eğitim eğrileri ve tahminler |
-| **Paylaşım** | GitHub | Kod, dokümantasyon ve teslim |
+- **Veri Seti:** MNIST (Modified National Institute of Standards and Technology)
+- **Eğitim Verisi:** 60.000 adet 28×28 piksel gri tonlamalı rakam görüntüsü
+- **Test Verisi:** 10.000 adet 28×28 piksel gri tonlamalı rakam görüntüsü
+- **Sınıf Sayısı:** 10 (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
 
 ---
 
-## 🏗️ Model Mimarisi ve Eğitim Parametreleri
+## 🛠️ Kullanılan Teknolojiler ve Kütüphaneler
 
-| Bileşen | Ayar / Değer |
-| --- | --- |
-| **Giriş Katmanı** | `28×28` → `Flatten` (784 nöron) |
-| **Gizli Katman 1** | `Dense(256, activation="relu")` |
-| **Gizli Katman 2** | `Dense(128, activation="relu")` |
-| **Çıkış Katmanı** | `Dense(10, activation="softmax")` |
-| **Optimizer** | `Adam` |
-| **Epoch** | `5` |
-| **Batch Size** | `64` |
-| **Loss Fonksiyonu** | `sparse_categorical_crossentropy` |
-| **Metrik** | `accuracy` |
+- **Python** – Programlama dili
+- **TensorFlow / Keras** – Yapay sinir ağı modelinin oluşturulması, eğitilmesi ve değerlendirilmesi
+- **NumPy** – Sayısal işlemler ve tahmin dizilerinin işlenmesi
+- **Matplotlib** – Örnek görüntülerin, eğitim grafiklerinin ve tahmin sonuçlarının görselleştirilmesi
 
 ---
 
-## 📈 Eğitim, Test ve Görsel Çıktılar
+## 🧠 Model Mimarisi ve Eğitim Parametreleri
 
-> 💡 **Not:** Aşağıdaki doğruluk ve kayıp satırlarını Colab çıktındaki gerçek değerlerle güncelleyebilirsin.
+### Katman Yapısı
+| Katman | Türü | Çıkış Boyutu | Aktivasyon Fonksiyonu |
+| :--- | :--- | :--- | :--- |
+| Giriş Katmanı | `Flatten` | 784 | - |
+| 1. Gizli Katman | `Dense` | 128 | ReLU |
+| 2. Gizli Katman | `Dense` | 64 | ReLU |
+| Çıkış Katmanı | `Dense` | 10 | Softmax |
 
-* **Test Doğruluğu (Accuracy):** Colab çıktısındaki test doğruluk yüzdesi
-* **Test Kaybı (Loss):** Colab çıktısındaki test kayıp değeri
-* **Notebook:** `mnist_ysa.ipynb` (tüm hücre ve çıktılar)
-* **Görseller (repo’ya yüklendiyse):**
-* `ornek_goruntuler.png` — Eğitim setinden 5 örnek ve etiketleri
-* `egitim_grafikleri.png` — Epoch bazlı doğruluk ve kayıp eğrileri
-* `test_tahminleri.png` — Test setinden 5 tahmin karşılaştırması
-
-
-
----
-
-## 💬 Aşama 5 — Sonuçların Yorumlanması
-
-### 1️⃣ Görüntüleri neden normalize ettiniz?
-
-Piksel değerlerini `0–255` aralığından `0–1` aralığına çekmek; gradyan inişinin daha dengeli ve kararlı ilerlemesini sağlar, ağırlık güncellemelerinde ölçek farklarını azaltır ve aktivasyonların erken doyuma ulaşmasını engeller.
-
-### 2️⃣ Çıkış katmanında neden 10 nöron kullandınız?
-
-MNIST problemi `0–9` arası **10 ayrı rakam sınıfından** oluştuğu için her sınıfın puanını ayrı bir ünitede temsil etmek amacıyla 10 çıkış nöronu kullanılır.
-
-### 3️⃣ Softmax aktivasyon fonksiyonunun görevi nedir?
-
-Çıkış katmanındaki ham skorları (logitleri) üstel ve normalize ederek **toplamı 1 olan olasılık dağılımına** çevirir; böylece en yüksek olasılığa sahip rakam doğrudan tahmin olarak seçilir.
-
-### 4️⃣ 60.000 eğitim örneği, 64 batch size ve 5 epoch için iterasyon hesabı
-
-* **1 Epoch iterasyon sayısı:** `938` (937 tam batch × 64 = 59.968; son eksik batch 32 örnek içerir ve işlenir)
-* **5 Epoch toplam iterasyon sayısı:** `4.690` (938 × 5)
-
-### 5️⃣ Modelinizin başarı oranı nedir? Performansı artırmak için neler yapılabilir?
-
-* **Başarı Oranı:** Colab test çıktısındaki doğruluk oranı.
-* **İyileştirme Fikirleri:**
-* Uzamsal desenleri daha güçlü yakalamak için **CNN (`Conv2D` + `MaxPooling2D`)** mimarisine geçmek.
-* Aşırı öğrenmeyi sınırlamak için **Dropout** ve **BatchNormalization** eklemek.
-* Döndürme, kaydırma ve hafif ölçekleme ile **Data Augmentation** uygulamak.
-* **Learning rate** ve `ReduceLROnPlateau` / `EarlyStopping` stratejilerini denemek.
-
-
+### Eğitim Parametreleri
+| Parametre | Değer |
+| :--- | :--- |
+| **Optimizer** | Adam |
+| **Loss Function** | `sparse_categorical_crossentropy` |
+| **Değerlendirme Metriği** | Accuracy |
+| **Epoch** | 5 |
+| **Batch Size** | 64 |
 
 ---
 
-💜 *Bartın Üniversitesi — Yapay Zekâ Operatörlüğü Quiz Teslimi* 💜
+## 📈 Eğitim ve Test Sonuçları
+
+| Metrik | Değer |
+| :--- | :--- |
+| **Test Kaybı (Test Loss)** | `[Örn: 0.0812]` |
+| **Test Doğruluğu (Test Accuracy)** | `[Örn: %97.65]` |
+
+### Görseller
+
+#### 1. Veri Setinden Örnek Görüntüler
+![Örnek Görüntüler](ornek_goruntuler.png)
+
+#### 2. Eğitim ve Doğrulama Doğruluk / Kayıp Grafikleri
+![Eğitim Grafikleri](egitim_grafikleri.png)
+
+#### 3. Test Verisi Üzerinden Örnek Tahmin Sonuçları
+![Tahmin Sonuçları](tahmin_sonuclari.png)
+
+---
+
+## 💬 Aşama 5 – Soruların Cevapları
+
+### 1. Görüntüleri neden normalize ettiniz?
+Görüntülerdeki piksel değerleri başlangıçta `0` ile `255` arasındadır. Bu değerleri `255.0` ile bölerek `[0, 1]` aralığına çekmek (normalize etmek), gradyan inişi (gradient descent) algoritmasının daha hızlı ve kararlı yakınsamasını sağlar. Ayrıca büyük giriş değerlerinin ağırlık güncellemelerinde dengesizliğe yol açmasını önler.
+
+### 2. Çıkış katmanında neden 10 nöron kullandınız?
+MNIST veri setinde `0`'dan `9`'a kadar toplam **10 farklı rakam sınıfı** bulunmaktadır. Çok sınıflı sınıflandırma problemlerinde her sınıfı temsil eden ayrı bir çıkış nöronu gerektiği için çıkış katmanında 10 nöron kullanılmıştır.
+
+### 3. Softmax aktivasyon fonksiyonunun görevi nedir?
+Softmax, çıkış katmanından gelen ham skorları (logit değerlerini) `0` ile `1` arasında olasılık değerlerine dönüştürür ve tüm çıkış nöronlarının toplamının `1` olmasını sağlar. Böylece modelin çıktısı her rakam sınıfı için bir olasılık dağılımı olarak yorumlanır ve en yüksek olasılığa sahip sınıf tahmin olarak seçilir.
+
+### 4. 60.000 eğitim örneği, 64 batch size ve 5 epoch için bir epoch içerisindeki ve toplam iterasyon sayısını hesaplayınız.
+*(Son eksik batch'in de işlendiği kabul edilmiştir.)*
+- **1 epoch içerisindeki iterasyon sayısı:**  
+  `60.000 / 64 = 937,5` → Son eksik batch (32 örnek) de işlendiği için yukarı yuvarlanır: **938 iterasyon**
+- **5 epoch toplam iterasyon sayısı:**  
+  `938 × 5 =` **4.690 iterasyon**
+
+### 5. Modelinizin başarı oranı nedir? Modelinizin performansını artırmak için neler yapılabilir?
+Modelin test veri seti üzerindeki başarı oranı **`[Örn: %97.65]`** olarak elde edilmiştir. Performansı daha da artırmak için:
+- Epoch sayısı artırılabilir.
+- Gizli katman sayısı veya nöron sayıları artırılabilir.
+- Aşırı öğrenmeyi (overfitting) azaltmak için `Dropout` veya `BatchNormalization` katmanları eklenebilir.
+- Görüntü işleme problemlerinde uzamsal özellikleri daha iyi yakalayan **Evrişimli Sinir Ağları (CNN)** kullanılabilir.
+- Veri artırma (Data Augmentation) ve öğrenme oranı (learning rate) ayarı yapılabilir.
