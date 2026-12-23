@@ -8,8 +8,8 @@
 
 | Bilgi | Değer |
 | :--- | :--- |
-| **Ad Soyad** | `[Adın Soyadın]` |
-| **Öğrenci Numarası** | `[Öğrenci Numaran]` |
+| **Ad Soyad** | `[irem nisa öztürk]` |
+| **Öğrenci Numarası** | `[25019921053]` |
 
 ---
 
