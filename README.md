@@ -1,4 +1,3 @@
-```markdown
 <div align="center">
 
 # 🧠✨ MNIST El Yazısı Rakam Tanıma (YSA) ✨🔢
@@ -42,10 +41,6 @@ flowchart LR
     C --> D["⚡ Dense + ReLU\n(Gizli Katmanlar)"]
     D --> E["🎯 Dense + Softmax\n(10 Sınıf Olasılığı)"]
     E --> F["📊 Test & Grafikler\n(Accuracy / Loss)"]
-
-```
-
----
 
 ## 📦 Veri Seti Özeti
 
